@@ -1,0 +1,5 @@
+- name: Deploy static website with NGINX
+  hosts: web
+  become: yes
+  roles:
+    - nginx

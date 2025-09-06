@@ -1,0 +1,28 @@
+- name: Install NGINX
+  apt:
+    name: nginx
+    state: present
+    # update_cache: yes
+
+- name: Start and enable NGINX
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Copy static website file
+  copy:
+    src: "{{ my_page }}/index.html"
+    dest: "{{ web_root }}/index.html"
+    owner: "{{ nginx_user }}"
+    group: "{{ nginx_user }}"
+    mode: '0644'
+  notify: Restart nginx
+
+- name: Copy index.html to /var/www/html
+  copy:
+    src: "{{ my_page }}/index.html"
+    dest: "{{ web_root_2 }}/index.html"
+    owner: "{{ nginx_user }}"
+    group: "{{ nginx_user }}"
+    mode: '0644'

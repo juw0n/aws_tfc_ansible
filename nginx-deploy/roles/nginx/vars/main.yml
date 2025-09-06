@@ -1,0 +1,4 @@
+web_root: /usr/share/nginx/html
+web_root_2: /var/www/html
+nginx_user: www-data
+my_page: ./roles/nginx/files
